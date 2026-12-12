@@ -66,9 +66,9 @@ class TriMesh:
             obj_dict = dict(verts=self.verts, faces=self.faces)
             if self.normals is not None:
                 obj_dict["normals"] = self.normals
-            for k, v in self.vertex_channels.items():
+            for k, v in (self.vertex_channels or {}).items():
                 obj_dict[f"v_{k}"] = v
-            for k, v in self.face_channels.items():
+            for k, v in (self.face_channels or {}).items():
                 obj_dict[f"f_{k}"] = v
             np.savez(f, **obj_dict)
 
